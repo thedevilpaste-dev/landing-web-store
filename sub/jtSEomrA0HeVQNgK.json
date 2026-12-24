@@ -1,0 +1,158 @@
+{
+ "remarks": "Pulsar-Auto",
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "tag": "socks-in",
+   "protocol": "socks",
+   "port": 10808,
+   "listen": "127.0.0.1"
+  },
+  {
+   "tag": "http-in",
+   "protocol": "http",
+   "port": 10809,
+   "listen": "127.0.0.1"
+  }
+ ],
+ "outbounds": [
+  {
+   "tag": "Pulsar-WS",
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "144.31.230.57",
+      "port": 443,
+      "users": [
+       {
+        "id": "285f1daf-b71f-4797-a257-d714be5f068e",
+        "encryption": "none"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "ws",
+    "security": "tls",
+    "tlsSettings": {
+     "serverName": "144-31-230-57.sslip.io",
+     "fingerprint": "chrome",
+     "allowInsecure": false
+    },
+    "wsSettings": {
+     "path": "/ws",
+     "host": "144-31-230-57.sslip.io"
+    }
+   }
+  },
+  {
+   "tag": "Pulsar-gRPC",
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "144.31.230.57",
+      "port": 443,
+      "users": [
+       {
+        "id": "76e0bae1-6212-4b63-88a8-fd7ea01387d3",
+        "encryption": "none"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "grpc",
+    "security": "tls",
+    "tlsSettings": {
+     "serverName": "144-31-230-57.sslip.io",
+     "fingerprint": "chrome",
+     "allowInsecure": false,
+     "alpn": [
+      "h2"
+     ]
+    },
+    "grpcSettings": {
+     "serviceName": "grpc"
+    }
+   }
+  },
+  {
+   "tag": "Pulsar-Reality",
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "144.31.230.57",
+      "port": 2443,
+      "users": [
+       {
+        "id": "41303962-f506-4532-ba89-0c5e9f9c0e8e",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "www.apple.com",
+     "fingerprint": "chrome",
+     "publicKey": "BNA60OltDR02Z-gvjI6Eov0gncRcYARZ0yE7JtKB_XA",
+     "shortId": "395de1a28142c67b",
+     "spiderX": "/"
+    }
+   }
+  },
+  {
+   "tag": "direct",
+   "protocol": "freedom"
+  }
+ ],
+ "routing": {
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+   {
+    "type": "field",
+    "network": "tcp,udp",
+    "balancerTag": "auto"
+   }
+  ],
+  "balancers": [
+   {
+    "tag": "auto",
+    "selector": [
+     "Pulsar-WS",
+     "Pulsar-gRPC",
+     "Pulsar-Reality"
+    ],
+    "strategy": {
+     "type": "leastPing"
+    }
+   }
+  ]
+ },
+ "burstObservatory": {
+  "subjectSelector": [
+   "Pulsar-WS",
+   "Pulsar-gRPC",
+   "Pulsar-Reality"
+  ],
+  "pingConfig": {
+   "destination": "https://www.gstatic.com/generate_204",
+   "connectivity": "https://www.gstatic.com/generate_204",
+   "interval": "1m",
+   "sampling": 2,
+   "timeout": "5s"
+  }
+ },
+ "stats": {}
+}
