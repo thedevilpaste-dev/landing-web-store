@@ -1,0 +1,74 @@
+{
+ "remarks": "Relay-RF",
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "tag": "socks-in",
+   "protocol": "socks",
+   "port": 10808,
+   "listen": "127.0.0.1"
+  },
+  {
+   "tag": "http-in",
+   "protocol": "http",
+   "port": 10809,
+   "listen": "127.0.0.1"
+  }
+ ],
+ "outbounds": [
+  {
+   "tag": "Relay-RF-Reality",
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "37.220.86.191",
+      "port": 443,
+      "users": [
+       {
+        "id": "923d7bd7-6cdb-4353-a27c-f8e1c07e4e6f",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "www.apple.com",
+     "fingerprint": "chrome",
+     "publicKey": "TddlEmpCLIcTfmoKMS1U-lVl4IMpt2iSRrVhhx4f8Vc",
+     "shortId": "7a9c4e1f2b8d603a",
+     "spiderX": "/"
+    }
+   }
+  },
+  {
+   "tag": "direct",
+   "protocol": "freedom"
+  }
+ ],
+ "routing": {
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+   {
+    "type": "field",
+    "ip": [
+     "37.220.86.191/32"
+    ],
+    "outboundTag": "direct"
+   },
+   {
+    "type": "field",
+    "network": "tcp,udp",
+    "outboundTag": "Relay-RF-Reality"
+   }
+  ]
+ },
+ "stats": {}
+}
