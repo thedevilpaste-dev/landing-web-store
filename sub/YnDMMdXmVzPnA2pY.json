@@ -49,100 +49,6 @@
    }
   },
   {
-   "tag": "Pulsar-WS",
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "144.31.230.57",
-      "port": 443,
-      "users": [
-       {
-        "id": "285f1daf-b71f-4797-a257-d714be5f068e",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "ws",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "144-31-230-57.sslip.io",
-     "fingerprint": "chrome",
-     "allowInsecure": false
-    },
-    "wsSettings": {
-     "path": "/ws",
-     "host": "144-31-230-57.sslip.io"
-    }
-   }
-  },
-  {
-   "tag": "Pulsar-gRPC",
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "144.31.230.57",
-      "port": 443,
-      "users": [
-       {
-        "id": "76e0bae1-6212-4b63-88a8-fd7ea01387d3",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "grpc",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "144-31-230-57.sslip.io",
-     "fingerprint": "chrome",
-     "allowInsecure": false,
-     "alpn": [
-      "h2"
-     ]
-    },
-    "grpcSettings": {
-     "serviceName": "grpc"
-    }
-   }
-  },
-  {
-   "tag": "Pulsar-Reality",
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "144.31.230.57",
-      "port": 2443,
-      "users": [
-       {
-        "id": "41303962-f506-4532-ba89-0c5e9f9c0e8e",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "www.apple.com",
-     "fingerprint": "chrome",
-     "publicKey": "BNA60OltDR02Z-gvjI6Eov0gncRcYARZ0yE7JtKB_XA",
-     "shortId": "395de1a28142c67b",
-     "spiderX": "/"
-    }
-   }
-  },
-  {
    "tag": "direct",
    "protocol": "freedom"
   }
@@ -153,8 +59,7 @@
    {
     "type": "field",
     "ip": [
-     "37.220.86.191/32",
-     "144.31.230.57/32"
+     "37.220.86.191/32"
     ],
     "outboundTag": "direct"
    },
@@ -168,10 +73,7 @@
    {
     "tag": "auto",
     "selector": [
-     "Relay-RF-Reality",
-     "Pulsar-WS",
-     "Pulsar-gRPC",
-     "Pulsar-Reality"
+     "Relay-RF-Reality"
     ],
     "strategy": {
      "type": "leastPing"
@@ -181,10 +83,7 @@
  },
  "burstObservatory": {
   "subjectSelector": [
-   "Relay-RF-Reality",
-   "Pulsar-WS",
-   "Pulsar-gRPC",
-   "Pulsar-Reality"
+   "Relay-RF-Reality"
   ],
   "pingConfig": {
    "destination": "https://www.gstatic.com/generate_204",
