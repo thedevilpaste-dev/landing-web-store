@@ -41,7 +41,7 @@
     "security": "reality",
     "realitySettings": {
      "serverName": "www.apple.com",
-     "fingerprint": "chrome",
+     "fingerprint": "firefox",
      "publicKey": "TddlEmpCLIcTfmoKMS1U-lVl4IMpt2iSRrVhhx4f8Vc",
      "shortId": "7a9c4e1f2b8d603a",
      "spiderX": "/"
